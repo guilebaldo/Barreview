@@ -1,17 +1,17 @@
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evalúa Puebla - Portal Ciudadano de Rendición de Cuentas</title>
+    <title>Barrieseña - Ellos trabajan para ti</title>
     <style>
-        /* Variables de Color y Estilos Base */
         :root {
-            --bg-color: #f4f6f9;
-            --text-color: #1e293b;
-            --primary: #0f172a; /* Slate oscuro institucional */
-            --accent: #2563eb;  /* Azul democrático */
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --primary: #1e293b;       /* Slate oscuro institucional */
+            --accent: #2563eb;        /* Azul democrático */
             --accent-hover: #1d4ed8;
-            --border-color: #cbd5e1;
+            --border-color: #e2e8f0;
             --card-bg: #ffffff;
             --success: #10b981;
             --warning: #f59e0b;
@@ -33,99 +33,165 @@
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 20px;
         }
 
-        /* Hero / Encabezado Principal */
-        header {
-            background-color: var(--primary);
-            color: #ffffff;
-            padding: 60px 20px;
-            text-align: center;
-            border-bottom: 5px solid var(--accent);
+        /* 1. Barra de Navegación */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
         }
 
-        header h1 {
-            font-size: 2.2rem;
-            margin: 0 0 15px 0;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 30px auto;
-            opacity: 0.9;
-        }
-
-        /* Formulario Lista de Espera */
-        .waitlist-form {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 8px;
-            max-width: 550px;
-            margin: 0 auto;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .waitlist-form h3 {
-            margin-top: 0;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        .form-group {
+        .nav-container {
             display: table;
             width: 100%;
         }
 
-        .form-cell-input {
+        .nav-logo {
+            display: table-cell;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            vertical-align: middle;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: table-cell;
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        .nav-link {
+            color: #475569;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* 2. Banner Principal (Hero / Venta del Proyecto) */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .hero-tag {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            padding: 6px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin: 0 0 15px 0;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            color: #94a3b8;
+        }
+
+        /* Motor de Búsqueda por CP (Inspirado en UK) */
+        .search-box-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 650px;
+            margin: 0 auto;
+            backdrop-filter: blur(8px);
+        }
+
+        .search-box-container h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #f1f5f9;
+        }
+
+        .search-table {
+            display: table;
+            width: 100%;
+        }
+
+        .search-cell-input {
             display: table-cell;
             width: 70%;
-            padding-right: 10px;
+            padding-right: 12px;
         }
 
-        .form-cell-btn {
+        .search-cell-btn {
             display: table-cell;
             width: 30%;
-            vertical-align: top;
         }
 
-        input[type="email"] {
+        .input-cp {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 1rem;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            font-size: 1.05rem;
+            color: var(--primary);
             outline: none;
+            font-weight: 500;
         }
 
-        button.btn-primary {
+        .btn-accent {
             width: 100%;
             background-color: var(--accent);
             color: white;
             border: none;
-            padding: 12px 15px;
-            border-radius: 6px;
-            font-size: 1rem;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 1.05rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s ease;
+            transition: background 0.2s;
         }
 
-        button.btn-primary:hover {
+        .btn-accent:hover {
             background-color: var(--accent-hover);
         }
 
-        /* Sección Pilares del Proyecto */
+        /* Sección Pilares */
         .section-title {
             text-align: center;
-            margin: 50px 0 30px 0;
-            font-size: 1.6rem;
+            margin: 60px 0 40px 0;
+            font-size: 1.8rem;
             color: var(--primary);
             position: relative;
-            padding-bottom: 10px;
+            padding-bottom: 12px;
+            font-weight: 700;
         }
 
         .section-title::after {
@@ -134,7 +200,7 @@
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 60px;
+            width: 50px;
             height: 4px;
             background-color: var(--accent);
             border-radius: 2px;
@@ -144,7 +210,7 @@
             display: table;
             width: 100%;
             table-layout: fixed;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         .grid-col {
@@ -155,34 +221,36 @@
 
         .feature-card {
             background-color: var(--card-bg);
-            padding: 25px;
+            padding: 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
-            border-top: 4px solid var(--primary);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--accent);
             height: 100%;
         }
 
         .feature-card h3 {
             margin-top: 0;
             color: var(--primary);
-            font-size: 1.2rem;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
         }
 
-        /* Sección de Simulación del Perfil */
+        /* 3. Simulación del Perfil a Evaluar */
         .preview-container {
             background-color: var(--card-bg);
             border-radius: 12px;
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
             border: 1px solid var(--border-color);
             overflow: hidden;
             margin-top: 30px;
+            margin-bottom: 60px;
         }
 
-        /* Cabecera del Perfil */
         .profile-header {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             color: white;
-            padding: 30px;
+            padding: 35px;
             display: table;
             width: 100%;
         }
@@ -202,31 +270,31 @@
         .avatar-placeholder {
             width: 100px;
             height: 100px;
-            background-color: #475569;
+            background-color: #334155;
             border-radius: 50%;
             border: 3px solid var(--accent);
             text-align: center;
             line-height: 94px;
-            font-size: 2.5rem;
-            color: #cbd5e1;
+            font-size: 2.2rem;
+            color: #94a3b8;
             font-weight: bold;
         }
 
         .profile-info-cell h2 {
             margin: 0 0 5px 0;
-            font-size: 1.8rem;
+            font-size: 1.9rem;
         }
 
         .badge-position {
-            background-color: rgba(37, 99, 235, 0.2);
+            background-color: rgba(37, 99, 235, 0.15);
             color: #60a5fa;
-            padding: 4px 10px;
+            padding: 4px 12px;
             border-radius: 4px;
             font-size: 0.85rem;
             font-weight: 600;
             display: inline-block;
-            border: 1px solid rgba(37, 99, 235, 0.4);
-            margin-bottom: 8px;
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            margin-bottom: 10px;
         }
 
         .profile-meta {
@@ -235,9 +303,8 @@
             margin: 5px 0 0 0;
         }
 
-        /* Cuerpo del Perfil */
         .profile-body {
-            padding: 30px;
+            padding: 35px;
         }
 
         .layout-table {
@@ -248,25 +315,24 @@
         .layout-left {
             display: table-cell;
             width: 60%;
-            padding-right: 20px;
+            padding-right: 25px;
             vertical-align: top;
         }
 
         .layout-right {
             display: table-cell;
             width: 40%;
-            padding-left: 20px;
+            padding-left: 25px;
             border-left: 1px solid var(--border-color);
             vertical-align: top;
         }
 
-        /* Bloques de Evaluación */
         .metric-box {
             background-color: #f8fafc;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 20px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .metric-box h4 {
@@ -275,12 +341,11 @@
             color: var(--primary);
             font-size: 1.1rem;
             border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 5px;
+            padding-bottom: 6px;
         }
 
-        /* Estrellas y Progreso */
         .rating-row {
-            margin-bottom: 12px;
+            margin-bottom: 15px;
         }
 
         .rating-label {
@@ -291,20 +356,20 @@
 
         .stars {
             color: var(--warning);
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             letter-spacing: 2px;
         }
 
         .score-num {
-            color: #475569;
+            color: #64748b;
             font-size: 0.9rem;
             margin-left: 8px;
         }
 
-        /* Semáforo de Promesas */
         .promise-item {
-            padding: 10px 0;
+            padding: 12px 0;
             border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.95rem;
         }
 
         .promise-item:last-child {
@@ -324,14 +389,14 @@
         .status-success { background-color: #d1fae5; color: #065f46; }
         .status-warning { background-color: #fef3c7; color: #92400e; }
 
-        /* Sección de Comentarios Moderados */
         .comment-mock {
             background-color: white;
             border: 1px solid #e2e8f0;
             border-radius: 6px;
-            padding: 12px;
-            margin-bottom: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
             font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
         }
 
         .comment-user {
@@ -343,71 +408,137 @@
         .comment-date {
             font-size: 0.75rem;
             color: #94a3b8;
-            font-weight: normal;
             float: right;
         }
 
-        /* Nota Legal / Footer */
+        /* 4. Footer Profesional */
         footer {
-            background-color: var(--primary);
+            background-color: #0f172a;
             color: #94a3b8;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 60px;
-            font-size: 0.85rem;
-            border-top: 1px solid #334155;
+            padding: 40px 20px;
+            margin-top: 80px;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
         }
 
-        footer a {
+        .footer-table {
+            display: table;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .footer-left {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .footer-right {
+            display: table-cell;
+            width: 50%;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .footer-brand {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-powered {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .footer-powered a {
             color: #60a5fa;
             text-decoration: none;
+            font-weight: 600;
         }
 
-        /* Ajuste Responsivo Básico usando bloque para pantallas chicas */
+        .footer-powered a:hover {
+            text-decoration: underline;
+        }
+
+        .legal-notice {
+            font-size: 0.8rem;
+            color: #64748b;
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            line-height: 1.5;
+        }
+
+        /* Ajustes Responsivos */
         @media (max-width: 768px) {
-            .grid-three-columns, .grid-col, .layout-table, .layout-left, .layout-right, .profile-header, .profile-avatar-cell, .profile-info-cell {
+            .grid-three-columns, .grid-col, .layout-table, .layout-left, .layout-right, .profile-header, .profile-avatar-cell, .profile-info-cell, .search-table, .search-cell-input, .search-cell-btn, .footer-table, .footer-left, .footer-right {
                 display: block !important;
                 width: 100% !important;
                 padding-left: 0 !important;
                 padding-right: 0 !important;
                 border-left: none !important;
+                text-align: center !important;
             }
-            .profile-avatar-cell {
+            .nav-menu {
+                display: block;
                 text-align: center;
-                margin-bottom: 15px;
+                margin-top: 15px;
+            }
+            .nav-link {
+                margin: 0 10px;
             }
             .avatar-placeholder {
-                margin: 0 auto;
+                margin: 0 auto 15px auto;
             }
-            .profile-info-cell {
-                text-align: center;
+            .search-cell-input {
+                margin-bottom: 12px;
             }
-            .form-cell-input, .form-cell-btn {
+            .status-badge {
+                float: none;
                 display: block;
-                width: 100%;
-                padding-right: 0;
-                margin-bottom: 10px;
+                width: fit-content;
+                margin: 5px auto 0 auto;
+            }
+            .comment-date {
+                float: none;
+                display: block;
+                margin-bottom: 5px;
             }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="container" style="max-width: 800px;">
-            <div style="background-color: var(--accent); color: white; padding: 4px 12px; border-radius: 20px; display: inline-block; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Proyecto Piloto: Puebla</div>
-            <h1>Evalúa a tus Servidores Públicos</h1>
-            <p>Construyendo el primer portal ciudadano 100% transparente, relacional y blindado contra bots para calificar la eficiencia de los gobiernos municipales, estatales y federales.</p>
+    <!-- Menú de Navegación -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="nav-logo">Barri<span>eseña</span></a>
+            <div class="nav-menu">
+                <a href="#proyecto" class="nav-link">El Proyecto</a>
+                <a href="#como-funciona" class="nav-link">¿Cómo funciona?</a>
+                <a href="#perfil-demo" class="nav-link">Ver Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Principal (Hero / Venta del Proyecto) -->
+    <header class="hero" id="proyecto">
+        <div class="container" style="max-width: 850px;">
+            <div class="hero-tag">Tecnología Cívica para Puebla</div>
+            <h1>Ellos trabajan para ti. Evalúa su desempeño.</h1>
+            <p>Descubre qué están haciendo los servidores públicos de tu municipio y estado por tu calle, tu colonia y tu comunidad. Sin filtros políticos, con datos reales.</p>
             
-            <div class="waitlist-form">
-                <h3>Únete a la lista de espera y sé el primero en evaluar cuando liberemos el MVP</h3>
-                <form onsubmit="alert('¡Gracias por registrarte! Te notificaremos pronto.'); return false;">
-                    <div class="form-group">
-                        <div class="form-cell-input">
-                            <input type="email" placeholder="Tu correo electrónico institucional o personal" required>
+            <!-- Motor por Código Postal inspirado en UK -->
+            <div class="search-box-container">
+                <h3>Ingresa tu Código Postal de Puebla para ver a tus representantes</h3>
+                <form onsubmit="alert('¡Excelente! Barrieseña te notificará cuando los datos de tu código postal estén indexados.'); return false;">
+                    <div class="search-table">
+                        <div class="search-cell-input">
+                            <input type="text" class="input-cp" placeholder="Ej. 72000" maxlength="5" pattern="\d{5}" required>
                         </div>
-                        <div class="form-cell-btn">
-                            <button type="submit" class="btn-primary">Registrarme</button>
+                        <div class="search-cell-btn">
+                            <button type="submit" class="btn-accent">Buscar Barrio</button>
                         </div>
                     </div>
                 </form>
@@ -417,104 +548,100 @@
 
     <div class="container">
         
-        <h2 class="section-title">¿Cómo funciona la Plataforma?</h2>
+        <!-- Pilares del Proyecto -->
+        <h2 class="section-title" id="como-funciona">El Enfoque de Barrieseña</h2>
         <div class="grid-three-columns">
             <div class="grid-col">
                 <div class="feature-card">
-                    <h3>1. Empezamos Local (MVP)</h3>
-                    <p>Iniciamos en la Zona Metropolitana de Puebla. Evaluamos alcaldes, regidores y secretarios clave antes de escalar a los 217 municipios y al entorno federal.</p>
+                    <h3>1. Enfoque de Barrio</h3>
+                    <p>No necesitas memorizar nombres complejos. Al ingresar tu código postal, la plataforma asocia automáticamente qué alcaldes, regidores y diputados locales toman decisiones sobre tu zona geográfica.</p>
                 </div>
             </div>
             <div class="grid-col">
                 <div class="feature-card">
-                    <h3>2. Datos Duros y Percepción</h3>
-                    <p>No es un concurso de popularidad. Cruzamos la opinión ciudadana (estrellas) con métricas objetivas como el cumplimiento de promesas y asistencia.</p>
+                    <h3>2. Evaluación de Contraste</h3>
+                    <p>Evaluamos a los funcionarios bajo la premisa de que son empleados públicos. Cruzamos la percepción directa del vecino con métricas auditables de asistencia y propuestas cumplidas.</p>
                 </div>
             </div>
             <div class="grid-col">
                 <div class="feature-card">
-                    <h3>3. Cero Granjas de Bots</h3>
-                    <p>Implementamos sistemas robustos de autenticación (OAuth/SMS) y moderación algorítmica para asegurar que cada voto pertenezca a un ciudadano real.</p>
+                    <h3>3. Comunidad Auténtica</h3>
+                    <p>Mediante validaciones de identidad seguras, bloqueamos la manipulación externa (granjas de bots), asegurando que solo las reseñas genuinas de poblanos reales construyan la calificación.</p>
                 </div>
             </div>
         </div>
 
-        <h2 class="section-title">Así se verá el Perfil de un Servidor Público</h2>
+        <!-- Simulación de Perfil Público -->
+        <h2 class="section-title" id="perfil-demo">Así se verá el Perfil a Evaluar</h2>
         <p style="text-align: center; color: #64748b; max-width: 600px; margin: 0 auto 30px auto; font-size: 0.95rem;">
-            Diseño preliminar de la interfaz de evaluación estructurada. Los ciudadanos interactúan con datos limpios, contrastados y verificados.
+            Una interfaz diseñada para el ciudadano moderno: limpia, objetiva y fácil de interpretar desde el teléfono celular.
         </p>
 
         <div class="preview-container">
+            <!-- Encabezado de la evaluación -->
             <div class="profile-header">
                 <div class="profile-avatar-cell">
-                    <div class="avatar-placeholder">FS</div>
+                    <div class="avatar-placeholder">SP</div>
                 </div>
                 <div class="profile-info-cell">
-                    <span class="badge-position">Presidente Municipal - Puebla Capital</span>
-                    <h2>Funcionario de Simulación</h2>
-                    <p class="profile-meta"><strong>Periodo:</strong> 2024 - 2027 &nbsp;|&nbsp; <strong>Partido:</strong> Coalición Ciudadana</p>
-                    <p class="profile-meta" style="color: #60a5fa; font-size: 0.85rem;">✔ Perfil Vinculado a la Plataforma Nacional de Transparencia</p>
+                    <span class="badge-position">Gabinete Municipal - Puebla Capital</span>
+                    <h2>Servidor Público de Muestra</h2>
+                    <p class="profile-meta"><strong>Cargo:</strong> Titular de Servicios Públicos &nbsp;|&nbsp; <strong>Periodo:</strong> 2024 - 2027</p>
+                    <p class="profile-meta" style="color: #60a5fa; font-size: 0.85rem;">✔ Datos validados a través de la Plataforma de Transparencia</p>
                 </div>
             </div>
 
+            <!-- Datos e Interacción -->
             <div class="profile-body">
                 <div class="layout-table">
                     
+                    <!-- Columna de Métricas -->
                     <div class="layout-left">
                         <div class="metric-box">
-                            <h4>Evaluación de Percepción Ciudadana</h4>
-                            
+                            <h4>Reseña de Desempeño Público</h4>
                             <div class="rating-row">
-                                <div class="rating-label">Eficiencia y Gestión Colectiva</div>
-                                <span class="stars">★★★★☆</span><span class="score-num">(3.8 / 5)</span>
+                                <div class="rating-label">Eficiencia en Respuesta (Bacheo / Alumbrado)</div>
+                                <span class="stars">★★★★☆</span><span class="score-num">(4.1 / 5)</span>
                             </div>
-
                             <div class="rating-row">
-                                <div class="rating-label">Honestidad y Transparencia percibida</div>
-                                <span class="stars">★★★☆☆</span><span class="score-num">(3.1 / 5)</span>
+                                <div class="rating-label">Uso Eficiente de Recursos Públicos</div>
+                                <span class="stars">★★★☆☆</span><span class="score-num">(2.9 / 5)</span>
                             </div>
-
                             <div class="rating-row">
-                                <div class="rating-label">Cercanía y Atención Ciudadana</div>
-                                <span class="stars">★★★★★</span><span class="score-num">(4.6 / 5)</span>
+                                <div class="rating-label">Disponibilidad en Jornadas de Atención</div>
+                                <span class="stars">★★★★★</span><span class="score-num">(4.7 / 5)</span>
                             </div>
                         </div>
 
                         <div class="metric-box">
-                            <h4>Seguimiento de Compromisos y Agenda</h4>
-                            
+                            <h4>Agenda de Compromisos del Barrio</h4>
                             <div class="promise-item">
                                 <span class="status-badge status-success">Cumplido</span>
-                                <strong>Infraestructura:</strong> Pavimentación de vialidades prioritarias en la periferia.
+                                <strong>Centro Histórico:</strong> Sustitución de cableado subterráneo dañado.
                             </div>
-                            
                             <div class="promise-item">
                                 <span class="status-badge status-warning">En Proceso</span>
-                                <strong>Seguridad:</strong> Incorporación de 200 nuevas patrullas de vigilancia.
-                            </div>
-                            
-                            <div class="promise-item">
-                                <span class="status-badge status-warning">En Proceso</span>
-                                <strong>Servicios Públicos:</strong> Modernización de luminarias a tecnología LED.
+                                <strong>San Manuel:</strong> Sustitución y mantenimiento de luminarias LED.
                             </div>
                         </div>
                     </div>
 
+                    <!-- Columna de Reseñas Ciudadanas -->
                     <div class="layout-right">
                         <div class="metric-box" style="background-color: transparent; border: none; padding: 0;">
-                            <h4 style="margin-bottom: 10px;">Opiniones Recientes Verificadas</h4>
-                            <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 15px;">Los comentarios ofensivos o sin fundamentos son descartados mediante nuestro aviso de privacidad y términos legales.</p>
+                            <h4>Últimas Reseñas de Vecinos</h4>
+                            <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 15px;">Solo cuentas validadas por zona geográfica pueden emitir comentarios de desempeño.</p>
                             
                             <div class="comment-mock">
-                                <span class="comment-date">Hace 2 días</span>
-                                <div class="comment-user">Mónica G. (Puebla Centro)</div>
-                                "La atención en las jornadas de atención los martes es buena, pero falta agilizar los bacheos en la zona norte."
+                                <span class="comment-date">Hace 1 día</span>
+                                <div class="comment-user">Elena M. (CP 72000)</div>
+                                "Arreglaron las luminarias de la privada comercial rápido, pero en la calle trasera el reporte sigue abierto."
                             </div>
 
                             <div class="comment-mock">
-                                <span class="comment-date">Hace 5 días</span>
-                                <div class="comment-user">Carlos R. (San Manuel)</div>
-                                "Se nota el incremento de patrullas por las noches, pero en el día sigue habiendo problemas de tránsito severos."
+                                <span class="comment-date">Hace 4 días</span>
+                                <div class="comment-user">Jorge L. (CP 72560)</div>
+                                "Buen seguimiento en redes sociales, la atención directa del personal fue bastante amable."
                             </div>
                         </div>
                     </div>
@@ -525,10 +652,24 @@
 
     </div>
 
+    <!-- Footer Profesional con Crédito de BarriandoPuebla.com -->
     <footer>
         <div class="container">
-            <p><strong>Aviso de Privacidad y Blindaje Legal:</strong> Este portal es un ejercicio democrático de libre expresión y escrutinio público, fundamentado en los criterios de la Suprema Corte de Justicia de la Nación para servidores públicos. Queda estrictamente prohibida la difamación sin sustento, el discurso de odio y el uso de automatizaciones.</p>
-            <p style="margin-top: 15px; font-size: 0.8rem; color: #64748b;">© 2026 Proyecto Evalúa Puebla. Desarrollado con Next.js, Tailwind CSS y Supabase.</p>
+            <div class="footer-table">
+                <div class="footer-left">
+                    <div class="footer-brand">Barrieseña</div>
+                    <p style="margin: 0; font-size: 0.85rem; color: #64748b;">La plataforma ciudadana de evaluación gubernamental con perspectiva de barrio.</p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-powered">
+                        Un proyecto impulsado por <a href="https://barriandopuebla.com" target="_blank">BarriandoPuebla.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legal-notice">
+                <strong>Aviso de Privacidad y Marco Jurídico:</strong> Barrieseña es una iniciativa independiente y estrictamente apartidista de tecnología cívica y participación democrática. Las valoraciones reflejan la libertad de expresión ciudadana bajo el principio de interés público y escrutinio constitucional aplicable a los funcionarios del Estado Mexicano. Queda prohibida la difamación y el uso de bots o scripts para alterar resultados. © 2026 Barrieseña.
+            </div>
         </div>
     </footer>
 
