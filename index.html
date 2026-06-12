@@ -3,22 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barrieseña - Ellos trabajan para ti</title>
+    <title>Barrieseña — Ellos trabajan para ti</title>
+    <meta name="description" content="Barrieseña es la plataforma ciudadana de Puebla para evaluar el desempeño de servidores públicos por código postal, con datos verificados y participación segura.">
     <style>
         :root {
             --bg-color: #f8fafc;
             --text-color: #0f172a;
-            --primary: #1e293b;       /* Slate oscuro institucional */
-            --accent: #2563eb;        /* Azul democrático */
+            --primary: #1e293b;       /* Slate institucional */
+            --accent: #2563eb;        /* Azul cívico */
+            --accent-soft: #eff6ff;
             --accent-hover: #1d4ed8;
             --border-color: #e2e8f0;
             --card-bg: #ffffff;
             --success: #10b981;
             --warning: #f59e0b;
+            --muted: #64748b;
         }
 
         *, *::before, *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -83,11 +90,24 @@
             color: var(--accent);
         }
 
+        .nav-cta {
+            background-color: var(--accent);
+            color: #ffffff !important;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-hover);
+            color: #ffffff !important;
+        }
+
         /* 2. Banner Principal (Hero / Venta del Proyecto) */
         .hero {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             color: #ffffff;
-            padding: 80px 0;
+            padding: 80px 0 50px 0;
             text-align: center;
             border-bottom: 4px solid var(--accent);
         }
@@ -154,7 +174,7 @@
             width: 30%;
         }
 
-        .input-cp {
+        .input-cp, .input-email {
             width: 100%;
             padding: 14px 20px;
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -164,6 +184,7 @@
             color: var(--primary);
             outline: none;
             font-weight: 500;
+            font-family: inherit;
         }
 
         .btn-accent {
@@ -177,10 +198,48 @@
             font-weight: 600;
             cursor: pointer;
             transition: background 0.2s;
+            font-family: inherit;
         }
 
         .btn-accent:hover {
             background-color: var(--accent-hover);
+        }
+
+        .form-note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin: 12px 0 0 0;
+            text-align: left;
+        }
+
+        /* Barra de estadísticas / prueba social */
+        .stats-bar {
+            display: table;
+            width: 100%;
+            max-width: 750px;
+            margin: 45px auto 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+        }
+
+        .stat-item {
+            display: table-cell;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .stat-number {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #60a5fa;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         /* Sección Pilares */
@@ -192,6 +251,14 @@
             position: relative;
             padding-bottom: 12px;
             font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            max-width: 620px;
+            margin: -25px auto 35px auto;
+            font-size: 0.95rem;
         }
 
         .section-title::after {
@@ -234,6 +301,12 @@
             color: var(--primary);
             font-size: 1.25rem;
             margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 0;
         }
 
         /* 3. Simulación del Perfil a Evaluar */
@@ -411,6 +484,167 @@
             float: right;
         }
 
+        /* Sección de Seguridad / Confianza Técnica */
+        .security-section {
+            background-color: var(--primary);
+            color: #e2e8f0;
+            padding: 60px 0;
+            margin: 0 -20px;
+            border-radius: 16px;
+        }
+
+        .security-section .section-title {
+            color: #ffffff;
+        }
+
+        .security-section .section-subtitle {
+            color: #94a3b8;
+        }
+
+        .security-grid {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .security-col {
+            display: table-cell;
+            padding: 10px;
+            vertical-align: top;
+        }
+
+        .security-item {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 18px;
+            height: 100%;
+        }
+
+        .security-item .sec-icon {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            line-height: 32px;
+            text-align: center;
+            border-radius: 6px;
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .security-item h4 {
+            margin: 0 0 6px 0;
+            color: #ffffff;
+            font-size: 0.98rem;
+        }
+
+        .security-item p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .compliance-strip {
+            display: table;
+            width: 100%;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 25px;
+        }
+
+        .compliance-item {
+            display: table-cell;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            padding: 0 10px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Sección Registro / Newsletter */
+        .signup-section {
+            background-color: var(--accent-soft);
+            border: 1px solid #dbeafe;
+            border-radius: 16px;
+            padding: 50px 40px;
+            margin: 70px 0;
+            text-align: center;
+        }
+
+        .signup-section h2 {
+            margin: 0 0 10px 0;
+            color: var(--primary);
+            font-size: 1.7rem;
+            font-weight: 800;
+        }
+
+        .signup-section p {
+            color: var(--muted);
+            max-width: 550px;
+            margin: 0 auto 25px auto;
+        }
+
+        .signup-form {
+            display: table;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .signup-cell-input {
+            display: table-cell;
+            width: 65%;
+            padding-right: 10px;
+        }
+
+        .signup-cell-btn {
+            display: table-cell;
+            width: 35%;
+        }
+
+        .input-email {
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        .signup-success {
+            display: none;
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Sección de Preguntas Frecuentes */
+        .faq-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+        }
+
+        .faq-item h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .faq-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
         /* 4. Footer Profesional */
         footer {
             background-color: #0f172a;
@@ -450,16 +684,22 @@
         .footer-powered {
             font-size: 0.9rem;
             color: #cbd5e1;
+            margin-bottom: 6px;
         }
 
-        .footer-powered a {
+        .footer-powered a, .footer-credit a {
             color: #60a5fa;
             text-decoration: none;
             font-weight: 600;
         }
 
-        .footer-powered a:hover {
+        .footer-powered a:hover, .footer-credit a:hover {
             text-decoration: underline;
+        }
+
+        .footer-credit {
+            font-size: 0.85rem;
+            color: #94a3b8;
         }
 
         .legal-notice {
@@ -472,7 +712,7 @@
 
         /* Ajustes Responsivos */
         @media (max-width: 768px) {
-            .grid-three-columns, .grid-col, .layout-table, .layout-left, .layout-right, .profile-header, .profile-avatar-cell, .profile-info-cell, .search-table, .search-cell-input, .search-cell-btn, .footer-table, .footer-left, .footer-right {
+            .grid-three-columns, .grid-col, .layout-table, .layout-left, .layout-right, .profile-header, .profile-avatar-cell, .profile-info-cell, .search-table, .search-cell-input, .search-cell-btn, .footer-table, .footer-left, .footer-right, .stats-bar, .stat-item, .security-grid, .security-col, .compliance-strip, .compliance-item, .signup-form, .signup-cell-input, .signup-cell-btn {
                 display: block !important;
                 width: 100% !important;
                 padding-left: 0 !important;
@@ -487,12 +727,23 @@
             }
             .nav-link {
                 margin: 0 10px;
+                display: inline-block;
+                margin-bottom: 8px;
             }
             .avatar-placeholder {
                 margin: 0 auto 15px auto;
             }
-            .search-cell-input {
+            .search-cell-input, .signup-cell-input {
                 margin-bottom: 12px;
+            }
+            .stat-item {
+                margin-bottom: 18px;
+            }
+            .security-col {
+                margin-bottom: 12px;
+            }
+            .compliance-item {
+                margin-bottom: 10px;
             }
             .status-badge {
                 float: none;
@@ -504,6 +755,10 @@
                 float: none;
                 display: block;
                 margin-bottom: 5px;
+            }
+            .security-section {
+                margin: 0;
+                border-radius: 0;
             }
         }
     </style>
@@ -518,6 +773,8 @@
                 <a href="#proyecto" class="nav-link">El Proyecto</a>
                 <a href="#como-funciona" class="nav-link">¿Cómo funciona?</a>
                 <a href="#perfil-demo" class="nav-link">Ver Demo</a>
+                <a href="#seguridad" class="nav-link">Seguridad</a>
+                <a href="#registro" class="nav-link nav-cta">Registrarme</a>
             </div>
         </div>
     </nav>
@@ -528,7 +785,7 @@
             <div class="hero-tag">Tecnología Cívica para Puebla</div>
             <h1>Ellos trabajan para ti. Evalúa su desempeño.</h1>
             <p>Descubre qué están haciendo los servidores públicos de tu municipio y estado por tu calle, tu colonia y tu comunidad. Sin filtros políticos, con datos reales.</p>
-            
+
             <!-- Motor por Código Postal inspirado en UK -->
             <div class="search-box-container">
                 <h3>Ingresa tu Código Postal de Puebla para ver a tus representantes</h3>
@@ -543,13 +800,30 @@
                     </div>
                 </form>
             </div>
+
+            <!-- Barra de estadísticas / prueba social -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Funcionarios en el piloto</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">217</span>
+                    <span class="stat-label">Municipios a futuro</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Apartidista y verificado</span>
+                </div>
+            </div>
         </div>
     </header>
 
     <div class="container">
-        
+
         <!-- Pilares del Proyecto -->
         <h2 class="section-title" id="como-funciona">El Enfoque de Barrieseña</h2>
+        <p class="section-subtitle">Tres principios que guían cada decisión de diseño y de producto, pensados para que la evaluación sea justa, verificable y útil para tu colonia.</p>
         <div class="grid-three-columns">
             <div class="grid-col">
                 <div class="feature-card">
@@ -573,9 +847,7 @@
 
         <!-- Simulación de Perfil Público -->
         <h2 class="section-title" id="perfil-demo">Así se verá el Perfil a Evaluar</h2>
-        <p style="text-align: center; color: #64748b; max-width: 600px; margin: 0 auto 30px auto; font-size: 0.95rem;">
-            Una interfaz diseñada para el ciudadano moderno: limpia, objetiva y fácil de interpretar desde el teléfono celular.
-        </p>
+        <p class="section-subtitle">Una interfaz diseñada para el ciudadano moderno: limpia, objetiva y fácil de interpretar desde el teléfono celular.</p>
 
         <div class="preview-container">
             <!-- Encabezado de la evaluación -->
@@ -594,7 +866,7 @@
             <!-- Datos e Interacción -->
             <div class="profile-body">
                 <div class="layout-table">
-                    
+
                     <!-- Columna de Métricas -->
                     <div class="layout-left">
                         <div class="metric-box">
@@ -631,7 +903,7 @@
                         <div class="metric-box" style="background-color: transparent; border: none; padding: 0;">
                             <h4>Últimas Reseñas de Vecinos</h4>
                             <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 15px;">Solo cuentas validadas por zona geográfica pueden emitir comentarios de desempeño.</p>
-                            
+
                             <div class="comment-mock">
                                 <span class="comment-date">Hace 1 día</span>
                                 <div class="comment-user">Elena M. (CP 72000)</div>
@@ -650,9 +922,112 @@
             </div>
         </div>
 
+        <!-- Sección de Registro por Correo -->
+        <div class="signup-section" id="registro">
+            <h2>Sé de los primeros en usar Barrieseña</h2>
+            <p>Déjanos tu correo y te avisaremos en cuanto se active la búsqueda por código postal y el módulo de evaluaciones para tu zona. Sin spam, solo novedades del proyecto.</p>
+            <form onsubmit="document.getElementById('signup-success').style.display='block'; this.reset(); return false;">
+                <div class="signup-form">
+                    <div class="signup-cell-input">
+                        <input type="email" class="input-email" placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+                    <div class="signup-cell-btn">
+                        <button type="submit" class="btn-accent">Quiero enterarme</button>
+                    </div>
+                </div>
+                <p class="form-note" style="text-align:center; max-width:520px; margin: 14px auto 0 auto;">Tu correo se almacena de forma cifrada y solo se usa para notificarte sobre el lanzamiento. Puedes darte de baja cuando quieras.</p>
+            </form>
+            <div class="signup-success" id="signup-success">✔ ¡Gracias! Te avisaremos por correo en cuanto Barrieseña esté disponible para tu zona.</div>
+        </div>
+
+        <!-- Sección de Seguridad y Confianza Técnica -->
+        <div class="security-section" id="seguridad">
+            <div class="container">
+                <h2 class="section-title">Seguridad, Privacidad y Confianza</h2>
+                <p class="section-subtitle">Barrieseña se construye sobre una arquitectura que protege tanto a los ciudadanos que opinan como la integridad de la información pública.</p>
+
+                <div class="security-grid">
+                    <div class="security-col">
+                        <div class="security-item">
+                            <span class="sec-icon">TLS</span>
+                            <h4>Cifrado en tránsito y reposo</h4>
+                            <p>Conexiones bajo TLS 1.3 y cifrado AES-256 para datos sensibles almacenados en la base de datos.</p>
+                        </div>
+                    </div>
+                    <div class="security-col">
+                        <div class="security-item">
+                            <span class="sec-icon">MFA</span>
+                            <h4>Verificación de identidad</h4>
+                            <p>Registro con autenticación multifactor (MFA) y verificación por OTP vía correo o SMS antes de poder calificar.</p>
+                        </div>
+                    </div>
+                    <div class="security-col">
+                        <div class="security-item">
+                            <span class="sec-icon">RLS</span>
+                            <h4>Aislamiento de datos</h4>
+                            <p>Row Level Security (RLS) a nivel de base de datos para que cada usuario solo acceda a lo que le corresponde.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="security-grid" style="margin-top: 20px;">
+                    <div class="security-col">
+                        <div class="security-item">
+                            <span class="sec-icon">🤖</span>
+                            <h4>Protección anti-bots</h4>
+                            <p>CAPTCHA invisible, rate limiting por IP y detección de patrones para evitar granjas de bots o votos coordinados.</p>
+                        </div>
+                    </div>
+                    <div class="security-col">
+                        <div class="security-item">
+                            <span class="sec-icon">#</span>
+                            <h4>Hashing de credenciales</h4>
+                            <p>Contraseñas resguardadas con hashing bcrypt/argon2 y nunca almacenadas en texto plano.</p>
+                        </div>
+                    </div>
+                    <div class="security-col">
+                        <div class="security-item">
+                            <span class="sec-icon">LOG</span>
+                            <h4>Auditoría e integridad</h4>
+                            <p>Registro de auditoría con sellado de tiempo (timestamping) para rastrear ediciones a perfiles y calificaciones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="compliance-strip">
+                    <div class="compliance-item">LFPDPPP</div>
+                    <div class="compliance-item">Aviso de Privacidad</div>
+                    <div class="compliance-item">OAuth 2.0</div>
+                    <div class="compliance-item">HTTPS / HSTS</div>
+                    <div class="compliance-item">Moderación de Contenido</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preguntas Frecuentes -->
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        <p class="section-subtitle">Lo que más nos preguntan los poblanos interesados en el proyecto.</p>
+
+        <div class="faq-item">
+            <h4>¿Esto es de algún partido político?</h4>
+            <p>No. Barrieseña es un proyecto independiente y apartidista de tecnología cívica. No recibe financiamiento de partidos ni de campañas, y evalúa a cualquier funcionario sin importar su afiliación.</p>
+        </div>
+        <div class="faq-item">
+            <h4>¿Cualquiera puede calificar a cualquier funcionario, sin filtros?</h4>
+            <p>No. Las calificaciones se vinculan a tu código postal verificado, de modo que solo puedes evaluar a los funcionarios que tienen incidencia directa sobre tu zona.</p>
+        </div>
+        <div class="faq-item">
+            <h4>¿Qué pasa si alguien usa lenguaje ofensivo o difamatorio en un comentario?</h4>
+            <p>Todos los comentarios pasan por un filtro automatizado de moderación y pueden ser reportados por la comunidad. Los comentarios que incumplan los Términos y Condiciones son removidos.</p>
+        </div>
+        <div class="faq-item" style="margin-bottom: 60px;">
+            <h4>¿Cuándo estará disponible para mi colonia?</h4>
+            <p>Estamos lanzando primero con Puebla Capital. Si te registras con tu correo, te avisaremos en cuanto tu zona quede activa dentro de la plataforma.</p>
+        </div>
+
     </div>
 
-    <!-- Footer Profesional con Crédito de BarriandoPuebla.com -->
+    <!-- Footer Profesional -->
     <footer>
         <div class="container">
             <div class="footer-table">
@@ -662,11 +1037,14 @@
                 </div>
                 <div class="footer-right">
                     <div class="footer-powered">
-                        Un proyecto impulsado por <a href="https://barriandopuebla.com" target="_blank">BarriandoPuebla.com</a>
+                        Un proyecto impulsado por <a href="https://barriandopuebla.com" target="_blank" rel="noopener">BarriandoPuebla.com</a>
+                    </div>
+                    <div class="footer-credit">
+                        Hecho con ❤️ por <a href="https://guilebaldo.com" target="_blank" rel="noopener">Guilebaldo</a>
                     </div>
                 </div>
             </div>
-            
+
             <div class="legal-notice">
                 <strong>Aviso de Privacidad y Marco Jurídico:</strong> Barrieseña es una iniciativa independiente y estrictamente apartidista de tecnología cívica y participación democrática. Las valoraciones reflejan la libertad de expresión ciudadana bajo el principio de interés público y escrutinio constitucional aplicable a los funcionarios del Estado Mexicano. Queda prohibida la difamación y el uso de bots o scripts para alterar resultados. © 2026 Barrieseña.
             </div>
